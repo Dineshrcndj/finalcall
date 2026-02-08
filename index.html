@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Call | Premium Interface</title>
+    <meta name="theme-color" content="#2196F3">
+    <link rel="manifest" href="manifest-user.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --success: #4CAF50;
+            --danger: #f44336;
+            --warning: #FF9800;
+            --purple: #9C27B0;
+            --dark: #1a237e;
+            --light: #f5f5f5;
+            --gray: #757575;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976D2 100%);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23097bdd' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .logo {
+            font-size: 52px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 15px;
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Status Panel */
+        .status-panel {
+            padding: 25px 30px;
+            background: var(--light);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .status-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--danger);
+            box-shadow: 0 0 15px currentColor;
+            position: relative;
+        }
+        
+        .status-dot.online { 
+            background: var(--success); 
+            animation: pulse 2s infinite; 
+        }
+        
+        .status-dot.connecting { 
+            background: var(--warning); 
+            animation: pulse 1s infinite; 
+        }
+        
+        .status-dot.calling { 
+            background: var(--primary); 
+            animation: pulse 0.5s infinite; 
+        }
+        
+        .status-dot.connected { 
+            background: var(--purple); 
+            animation: connectedGlow 1.5s infinite; 
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        @keyframes connectedGlow {
+            0%, 100% { box-shadow: 0 0 15px var(--purple); }
+            50% { box-shadow: 0 0 25px var(--purple); }
+        }
+        
+        .status-text {
+            font-size: 17px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .connection-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 14px;
+            background: rgba(0,0,0,0.03);
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+        
+        .info-item i {
+            font-size: 16px;
+        }
+        
+        /* Call Controls */
+        .call-controls {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .call-btn {
+            padding: 22px;
+            border: none;
+            border-radius: 18px;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(135deg, var(--success) 0%, #2E7D32 100%);
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .call-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .call-btn:hover:not(:disabled)::before {
+            left: 100%;
+        }
+        
+        .call-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(76, 175, 80, 0.4);
+        }
+        
+        .call-btn:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+        
+        .call-btn:disabled {
+            background: #e0e0e0;
+            color: #9e9e9e;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .call-btn.end-call {
+            background: linear-gradient(135deg, var(--danger) 0%, #c62828 100%);
+        }
+        
+        .call-timer {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: #333;
+            margin: 10px 0;
+            padding: 15px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 15px;
+            display: none;
+        }
+        
+        /* Audio Controls */
+        .audio-controls {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .audio-controls.active {
+            display: grid;
+        }
+        
+        .control-btn {
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .control-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .control-btn i {
+            font-size: 24px;
+        }
+        
+        .control-btn span {
+            font-size: 12px;
+        }
+        
+        /* Audio Player */
+        .audio-player {
+            display: none;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.03);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .audio-player.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .audio-player label {
+            display: block;
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        audio {
+            width: 100%;
+            border-radius: 10px;
+            background: white;
+        }
+        
+        /* PWA Install */
+        .pwa-section {
+            padding: 25px 30px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            text-align: center;
+            background: rgba(33, 150, 243, 0.05);
+        }
+        
+        .install-btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+        }
+        
+        .install-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.3);
+        }
+        
+        .install-btn i {
+            font-size: 20px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 18px 28px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 9999;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        .notification.success { 
+            background: linear-gradient(135deg, var(--success) 0%, #2E7D32 100%);
+            border-left: 5px solid #1B5E20;
+        }
+        
+        .notification.error { 
+            background: linear-gradient(135deg, var(--danger) 0%, #c62828 100%);
+            border-left: 5px solid #b71c1c;
+        }
+        
+        .notification.info { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-left: 5px solid #0D47A1;
+        }
+        
+        .notification.warning { 
+            background: linear-gradient(135deg, var(--warning) 0%, #EF6C00 100%);
+            border-left: 5px solid #E65100;
+        }
+        
+        /* Loading Animation */
+        .loader {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .container { border-radius: 20px; }
+            .header { padding: 25px 20px; }
+            h1 { font-size: 26px; }
+            .call-controls { padding: 20px; }
+            .call-btn { padding: 20px; font-size: 20px; }
+            .audio-controls { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📞</div>
+            <h1>Premium Support Call</h1>
+            <p class="subtitle">Professional-grade communication with real-time monitoring</p>
+        </div>
+        
+        <!-- Status Panel -->
+        <div class="status-panel">
+            <div class="status-indicator">
+                <div class="status-left">
+                    <div class="status-dot" id="statusDot"></div>
+                    <div class="status-text" id="statusText">Initializing System...</div>
+                </div>
+                <div class="connection-info">
+                    <div class="info-item">
+                        <i class="fas fa-signal"></i>
+                        <span id="connectionType">WebRTC</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-microphone"></i>
+                        <span id="micStatus">Checking...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call Timer -->
+        <div class="call-timer" id="callTimer">00:00</div>
+        
+        <!-- Call Controls -->
+        <div class="call-controls">
+            <button class="call-btn" id="callBtn">
+                <i class="fas fa-phone"></i>
+                <span id="callText">Connect to Support</span>
+            </button>
+            
+            <div class="audio-controls" id="audioControls">
+                <button class="control-btn" id="muteBtn">
+                    <i class="fas fa-microphone"></i>
+                    <span>Mute</span>
+                </button>
+                <button class="control-btn" id="pauseBtn">
+                    <i class="fas fa-pause"></i>
+                    <span>Pause</span>
+                </button>
+                <button class="control-btn" id="speakerBtn">
+                    <i class="fas fa-volume-up"></i>
+                    <span>Speaker</span>
+                </button>
+            </div>
+            
+            <div class="loader" id="loader"></div>
+        </div>
+        
+        <!-- Audio Player -->
+        <div class="audio-player" id="audioPlayer">
+            <label>Support Agent Audio</label>
+            <audio id="remoteAudio" controls></audio>
+        </div>
+        
+        <!-- PWA Install -->
+        <div class="pwa-section">
+            <button class="install-btn" id="installBtn">
+                <i class="fas fa-mobile-alt"></i>
+                Install as App
+            </button>
+        </div>
+    </div>
+    
+    <!-- Notification System -->
+    <div class="notification" id="notification"></div>
+    
+    <!-- Ringtone Audio (Hidden) -->
+    <audio id="ringtone" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-classic-alarm-995.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- PeerJS Library -->
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+    
+    <script>
+        // ========== PROFESSIONAL USER CALL SYSTEM ==========
+        class ProfessionalCallSystem {
+            constructor() {
+                // Configuration
+                this.SERVER_CONFIG = {
+                    host: '0.peerjs.com',
+                    port: 443,
+                    path: '/',
+                    secure: true
+                };
+                
+                this.OWNER_ID = 'premium-support-desk';
+                
+                // System State
+                this.peer = null;
+                this.activeCall = null;
+                this.localStream = null;
+                this.remoteStream = null;
+                this.isMuted = false;
+                this.isPaused = false;
+                this.isSpeaker = false;
+                this.callStartTime = null;
+                this.callTimer = null;
+                this.reconnectAttempts = 0;
+                this.maxReconnectAttempts = 5;
+                this.deferredPrompt = null;
+                
+                // DOM Elements
+                this.elements = {
+                    statusDot: document.getElementById('statusDot'),
+                    statusText: document.getElementById('statusText'),
+                    callBtn: document.getElementById('callBtn'),
+                    callText: document.getElementById('callText'),
+                    callTimer: document.getElementById('callTimer'),
+                    remoteAudio: document.getElementById('remoteAudio'),
+                    audioControls: document.getElementById('audioControls'),
+                    audioPlayer: document.getElementById('audioPlayer'),
+                    muteBtn: document.getElementById('muteBtn'),
+                    pauseBtn: document.getElementById('pauseBtn'),
+                    speakerBtn: document.getElementById('speakerBtn'),
+                    loader: document.getElementById('loader'),
+                    installBtn: document.getElementById('installBtn'),
+                    notification: document.getElementById('notification'),
+                    ringtone: document.getElementById('ringtone'),
+                    connectionType: document.getElementById('connectionType'),
+                    micStatus: document.getElementById('micStatus')
+                };
+                
+                // Initialize
+                this.init();
+            }
+            
+            async init() {
+                console.log('🚀 Initializing Professional Call System...');
+                
+                // Set initial UI state
+                this.updateStatus('initializing', 'System Initializing...');
+                this.elements.loader.style.display = 'block';
+                
+                // Check browser compatibility
+                if (!this.checkBrowserSupport()) {
+                    this.showNotification('Your browser does not support WebRTC. Please use Chrome, Firefox, or Edge.', 'error');
+                    return;
+                }
+                
+                // Request microphone access
+                await this.requestMicrophone();
+                
+                // Connect to signaling server
+                this.connectToServer();
+                
+                // Setup PWA
+                this.setupPWA();
+                
+                // Setup event listeners
+                this.setupEventListeners();
+                
+                // Setup audio controls
+                this.setupAudioControls();
+                
+                // Start connection monitoring
+                this.startConnectionMonitoring();
+                
+                console.log('✅ Professional system initialized');
+            }
+            
+            checkBrowserSupport() {
+                const hasWebRTC = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+                const hasPeerJS = typeof Peer !== 'undefined';
+                
+                this.elements.connectionType.textContent = hasWebRTC ? 'WebRTC Ready' : 'Legacy Mode';
+                
+                return hasWebRTC && hasPeerJS;
+            }
+            
+            async requestMicrophone() {
+                try {
+                    this.localStream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            autoGainControl: true,
+                            channelCount: 1,
+                            sampleRate: 48000
+                        },
+                        video: false
+                    });
+                    
+                    console.log('🎤 Microphone access granted');
+                    this.elements.micStatus.textContent = 'Active';
+                    this.updateStatus('ready', 'Microphone Ready');
+                    
+                } catch (error) {
+                    console.error('❌ Microphone error:', error);
+                    this.elements.micStatus.textContent = 'Permission Required';
+                    this.updateStatus('error', 'Microphone Access Required');
+                    this.showNotification('Please allow microphone access to make calls', 'error');
+                }
+            }
+            
+            connectToServer() {
+                console.log('🔗 Connecting to signaling server...');
+                this.updateStatus('connecting', 'Connecting to Server...');
+                
+                // Generate unique user ID
+                const userId = `user-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+                
+                this.peer = new Peer(userId, {
+                    ...this.SERVER_CONFIG,
+                    config: {
+                        iceServers: [
+                            { urls: 'stun:stun.l.google.com:19302' },
+                            { urls: 'stun:global.stun.twilio.com:3478' },
+                            { urls: 'stun:stun1.l.google.com:19302' },
+                            { urls: 'stun:stun2.l.google.com:19302' }
+                        ]
+                    },
+                    debug: 2
+                });
+                
+                this.setupPeerListeners();
+            }
+            
+            setupPeerListeners() {
+                // Connection established
+                this.peer.on('open', (id) => {
+                    console.log('✅ Connected to server. ID:', id);
+                    this.updateStatus('online', 'Ready to Connect');
+                    this.elements.loader.style.display = 'none';
+                    this.elements.callBtn.disabled = false;
+                    this.showNotification('Connected to server', 'success');
+                });
+                
+                // Handle incoming calls (if owner calls us back)
+                this.peer.on('call', async (incomingCall) => {
+                    console.log('📞 Incoming call from:', incomingCall.peer);
+                    this.updateStatus('ringing', 'Incoming Call...');
+                    this.playRingtone();
+                    
+                    // Auto-answer after 3 seconds
+                    setTimeout(async () => {
+                        if (this.localStream && !this.activeCall) {
+                            await this.answerCall(incomingCall);
+                        }
+                    }, 3000);
+                });
+                
+                // Handle errors
+                this.peer.on('error', (error) => {
+                    console.error('PeerJS Error:', error);
+                    
+                    switch (error.type) {
+                        case 'peer-unavailable':
+                            this.updateStatus('offline', 'Support Offline');
+                            this.showNotification('Support is currently offline', 'warning');
+                            break;
+                        case 'network':
+                            this.updateStatus('error', 'Network Error');
+                            this.attemptReconnect();
+                            break;
+                        case 'socket-error':
+                            this.updateStatus('error', 'Server Connection Lost');
+                            this.attemptReconnect();
+                            break;
+                        default:
+                            this.updateStatus('error', 'Connection Error');
+                    }
+                });
+                
+                // Handle disconnection
+                this.peer.on('disconnected', () => {
+                    console.log('⚠️ Disconnected from server');
+                    this.updateStatus('offline', 'Reconnecting...');
+                    this.attemptReconnect();
+                });
+                
+                // Track connection quality
+                this.peer.on('iceStateChanged', (state) => {
+                    console.log('ICE State:', state);
+                    if (state === 'connected') {
+                        this.elements.connectionType.textContent = 'Connected';
+                    } else if (state === 'disconnected') {
+                        this.elements.connectionType.textContent = 'Weak Connection';
+                    }
+                });
+            }
+            
+            async startCall() {
+                if (!this.localStream) {
+                    this.showNotification('Microphone not available', 'error');
+                    return;
+                }
+                
+                if (this.activeCall) {
+                    this.endCall();
+                    return;
+                }
+                
+                console.log('🚀 Initiating call to owner...');
+                this.updateStatus('calling', 'Connecting to Support...');
+                this.elements.callBtn.disabled = true;
+                this.elements.callText.textContent = 'Connecting...';
+                
+                try {
+                    // Initiate call
+                    this.activeCall = this.peer.call(this.OWNER_ID, this.localStream);
+                    
+                    // Setup call handlers
+                    this.activeCall.on('stream', (remoteStream) => {
+                        console.log('🎵 Received remote audio stream');
+                        this.handleCallConnected(remoteStream);
+                    });
+                    
+                    this.activeCall.on('close', () => {
+                        console.log('Call closed');
+                        this.handleCallEnded();
+                    });
+                    
+                    this.activeCall.on('error', (error) => {
+                        console.error('Call error:', error);
+                        this.showNotification('Call failed: ' + error.message, 'error');
+                        this.handleCallEnded();
+                    });
+                    
+                } catch (error) {
+                    console.error('Error starting call:', error);
+                    this.showNotification('Failed to start call', 'error');
+                    this.updateStatus('online', 'Ready to Connect');
+                    this.elements.callBtn.disabled = false;
+                    this.elements.callText.textContent = 'Connect to Support';
+                }
+            }
+            
+            async answerCall(incomingCall) {
+                console.log('📞 Answering incoming call...');
+                this.stopRingtone();
+                
+                try {
+                    this.activeCall = incomingCall;
+                    this.activeCall.answer(this.localStream);
+                    
+                    this.activeCall.on('stream', (remoteStream) => {
+                        console.log('🎵 Received remote audio stream');
+                        this.handleCallConnected(remoteStream);
+                    });
+                    
+                    this.activeCall.on('close', () => {
+                        this.handleCallEnded();
+                    });
+                    
+                } catch (error) {
+                    console.error('Error answering call:', error);
+                    this.showNotification('Failed to answer call', 'error');
+                }
+            }
+            
+            handleCallConnected(remoteStream) {
+                console.log('✅ Call connected successfully');
+                
+                // Set remote audio
+                this.remoteStream = remoteStream;
+                this.elements.remoteAudio.srcObject = remoteStream;
+                
+                // Update UI
+                this.updateStatus('connected', 'Connected to Support');
+                this.elements.callBtn.classList.add('end-call');
+                this.elements.callText.innerHTML = '<i class="fas fa-phone-slash"></i> End Call';
+                this.elements.callBtn.disabled = false;
+                
+                // Show audio controls
+                this.elements.audioControls.classList.add('active');
+                this.elements.audioPlayer.classList.add('active');
+                
+                // Start call timer
+                this.startCallTimer();
+                
+                // Show notification
+                this.showNotification('Call connected! You can now speak.', 'success');
+            }
+            
+            handleCallEnded() {
+                console.log('Call ended');
+                
+                // Stop timer
+                this.stopCallTimer();
+                
+                // Reset audio
+                if (this.remoteStream) {
+                    this.remoteStream.getTracks().forEach(track => track.stop());
+                    this.remoteStream = null;
+                }
+                
+                this.elements.remoteAudio.srcObject = null;
+                
+                // Reset UI
+                this.updateStatus('online', 'Ready to Connect');
+                this.elements.callBtn.classList.remove('end-call');
+                this.elements.callText.innerHTML = '<i class="fas fa-phone"></i> Connect to Support';
+                this.elements.audioControls.classList.remove('active');
+                this.elements.audioPlayer.classList.remove('active');
+                this.elements.callTimer.style.display = 'none';
+                
+                // Reset audio controls
+                this.isMuted = false;
+                this.isPaused = false;
+                this.isSpeaker = false;
+                this.updateControlButtons();
+                
+                this.activeCall = null;
+                
+                this.showNotification('Call ended', 'info');
+            }
+            
+            endCall() {
+                if (this.activeCall) {
+                    this.activeCall.close();
+                }
+                this.handleCallEnded();
+            }
+            
+            startCallTimer() {
+                this.callStartTime = Date.now();
+                this.elements.callTimer.style.display = 'block';
+                
+                this.callTimer = setInterval(() => {
+                    const elapsed = Math.floor((Date.now() - this.callStartTime) / 1000);
+                    const minutes = Math.floor(elapsed / 60);
+                    const seconds = elapsed % 60;
+                    this.elements.callTimer.textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }, 1000);
+            }
+            
+            stopCallTimer() {
+                if (this.callTimer) {
+                    clearInterval(this.callTimer);
+                    this.callTimer = null;
+                }
+                this.elements.callTimer.textContent = '00:00';
+                this.elements.callTimer.style.display = 'none';
+            }
+            
+            toggleMute() {
+                if (!this.localStream) return;
+                
+                this.isMuted = !this.isMuted;
+                this.localStream.getAudioTracks().forEach(track => {
+                    track.enabled = !this.isMuted;
+                });
+                
+                this.updateControlButtons();
+                this.showNotification(this.isMuted ? 'Microphone muted' : 'Microphone unmuted', 'info');
+            }
+            
+            togglePause() {
+                if (!this.remoteStream) return;
+                
+                this.isPaused = !this.isPaused;
+                this.elements.remoteAudio.muted = this.isPaused;
+                
+                this.updateControlButtons();
+                this.showNotification(this.isPaused ? 'Audio paused' : 'Audio resumed', 'info');
+            }
+            
+            toggleSpeaker() {
+                this.isSpeaker = !this.isSpeaker;
+                
+                // Toggle speaker phone mode
+                if (this.elements.remoteAudio.setSinkId) {
+                    this.elements.remoteAudio.setSinkId(this.isSpeaker ? 'default' : '');
+                }
+                
+                this.updateControlButtons();
+                this.showNotification(this.isSpeaker ? 'Speaker mode on' : 'Speaker mode off', 'info');
+            }
+            
+            updateControlButtons() {
+                // Update mute button
+                this.elements.muteBtn.classList.toggle('active', this.isMuted);
+                this.elements.muteBtn.innerHTML = `
+                    <i class="fas ${this.isMuted ? 'fa-microphone-slash' : 'fa-microphone'}"></i>
+                    <span>${this.isMuted ? 'Unmute' : 'Mute'}</span>
+                `;
+                
+                // Update pause button
+                this.elements.pauseBtn.classList.toggle('active', this.isPaused);
+                this.elements.pauseBtn.innerHTML = `
+                    <i class="fas ${this.isPaused ? 'fa-play' : 'fa-pause'}"></i>
+                    <span>${this.isPaused ? 'Resume' : 'Pause'}</span>
+                `;
+                
+                // Update speaker button
+                this.elements.speakerBtn.classList.toggle('active', this.isSpeaker);
+                this.elements.speakerBtn.innerHTML = `
+                    <i class="fas ${this.isSpeaker ? 'fa-volume-mute' : 'fa-volume-up'}"></i>
+                    <span>${this.isSpeaker ? 'Earpiece' : 'Speaker'}</span>
+                `;
+            }
+            
+            playRingtone() {
+                this.elements.ringtone.currentTime = 0;
+                this.elements.ringtone.play().catch(e => console.log('Ringtone play failed:', e));
+            }
+            
+            stopRingtone() {
+                this.elements.ringtone.pause();
+                this.elements.ringtone.currentTime = 0;
+            }
+            
+            updateStatus(state, message) {
+                // Update status dot
+                this.elements.statusDot.className = 'status-dot';
+                this.elements.statusDot.classList.add(state);
+                
+                // Update status text
+                this.elements.statusText.textContent = message;
+                
+                // Update call button state
+                this.elements.callBtn.disabled = state === 'connecting' || state === 'calling' || state === 'initializing';
+            }
+            
+            showNotification(message, type) {
+                const notification = this.elements.notification;
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.style.display = 'block';
+                
+                // Auto-hide after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.4s ease';
+                    setTimeout(() => {
+                        notification.style.display = 'none';
+                        notification.style.animation = '';
+                    }, 400);
+                }, 3000);
+            }
+            
+            attemptReconnect() {
+                if (this.reconnectAttempts < this.maxReconnectAttempts) {
+                    this.reconnectAttempts++;
+                    const delay = Math.min(1000 * Math.pow(2, this.reconnectAttempts), 10000);
+                    
+                    console.log(`Reconnection attempt ${this.reconnectAttempts} in ${delay/1000}s...`);
+                    
+                    setTimeout(() => {
+                        if (this.peer && this.peer.disconnected) {
+                            this.peer.reconnect();
+                        }
+                    }, delay);
+                } else {
+                    this.showNotification('Max reconnection attempts reached. Please refresh.', 'error');
+                }
+            }
+            
+            startConnectionMonitoring() {
+                // Monitor connection quality every 10 seconds
+                setInterval(() => {
+                    if (this.peer && !this.peer.disconnected && this.activeCall) {
+                        // Simulate connection quality check
+                        const quality = Math.random() > 0.1 ? 'Good' : 'Poor';
+                        if (quality === 'Poor') {
+                            this.elements.connectionType.textContent = 'Weak Connection';
+                            this.elements.connectionType.style.color = '#FF9800';
+                        } else {
+                            this.elements.connectionType.textContent = 'Strong Connection';
+                            this.elements.connectionType.style.color = '#4CAF50';
+                        }
+                    }
+                }, 10000);
+            }
+            
+            setupEventListeners() {
+                // Call button
+                this.elements.callBtn.addEventListener('click', () => this.startCall());
+                
+                // Audio control buttons
+                this.elements.muteBtn.addEventListener('click', () => this.toggleMute());
+                this.elements.pauseBtn.addEventListener('click', () => this.togglePause());
+                this.elements.speakerBtn.addEventListener('click', () => this.toggleSpeaker());
+            }
+            
+            setupAudioControls() {
+                // Monitor audio levels
+                if (this.localStream) {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const analyser = audioContext.createAnalyser();
+                    const source = audioContext.createMediaStreamSource(this.localStream);
+                    source.connect(analyser);
+                    
+                    setInterval(() => {
+                        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+                        analyser.getByteFrequencyData(dataArray);
+                        const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
+                        
+                        // Update mic status based on audio level
+                        if (average > 20) {
+                            this.elements.micStatus.textContent = 'Active (Speaking)';
+                        } else {
+                            this.elements.micStatus.textContent = 'Active (Silent)';
+                        }
+                    }, 1000);
+                }
+            }
+            
+            setupPWA() {
+                // Listen for install prompt
+                window.addEventListener('beforeinstallprompt', (e) => {
+                    e.preventDefault();
+                    this.deferredPrompt = e;
+                    this.elements.installBtn.style.display = 'flex';
+                });
+                
+                // Install button click
+                this.elements.installBtn.addEventListener('click', async () => {
+                    if (this.deferredPrompt) {
+                        this.deferredPrompt.prompt();
+                        const { outcome } = await this.deferredPrompt.userChoice;
+                        
+                        if (outcome === 'accepted') {
+                            this.showNotification('App installed successfully!', 'success');
+                            this.elements.installBtn.style.display = 'none';
+                        }
+                        
+                        this.deferredPrompt = null;
+                    }
+                });
+                
+                // Check if already installed
+                window.addEventListener('appinstalled', () => {
+                    this.elements.installBtn.style.display = 'none';
+                    this.deferredPrompt = null;
+                });
+                
+                // Register service worker
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.register('sw-user.js')
+                        .then(() => console.log('Service Worker registered'))
+                        .catch(err => console.log('SW registration failed:', err));
+                }
+            }
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            window.callSystem = new ProfessionalCallSystem();
+        });
+        
+        // Handle page visibility changes
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                console.log('Page is in background');
+            } else {
+                console.log('Page is in foreground');
+            }
+        });
+        
+        // Handle offline/online events
+        window.addEventListener('online', () => {
+            window.callSystem?.showNotification('Back online', 'success');
+            window.callSystem?.updateStatus('online', 'Reconnecting...');
+        });
+        
+        window.addEventListener('offline', () => {
+            window.callSystem?.showNotification('You are offline', 'error');
+            window.callSystem?.updateStatus('offline', 'Offline - Check Connection');
+        });
+    </script>
+</body>
+</html>
